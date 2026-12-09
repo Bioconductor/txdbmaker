@@ -308,6 +308,54 @@ browseUCSCtrack <- function(genome="hg19",
 .get_txname2geneid_mapdef <- function(tablename)
     .UCSC_TXNAME2GENEID_MAPDEFS[[tablename]]
 
+### Coerces the "numeric" columns in 'df' that are expected to be of
+### class "integer". Raises an error if the coercion is not lossless.
+### TODO: Maybe move this to R/utils.R?
+.fix_integer_columns <- function(df, col2class)
+{
+    stopifnot(is.data.frame(df),
+              is.character(col2class), length(col2class) != 0L,
+              !is.null(names(col2class)))
+    m <- match(names(col2class), names(df))
+    stopifnot(!anyNA(m))
+    df[m] <- lapply(seq_along(m),
+        function(i) {
+            col <- df[[m[[i]]]]
+            expected_class <- col2class[[i]]
+            if (expected_class != "integer")
+                return(col)
+            current_class <- class(col)[[1L]]
+            if (current_class != "numeric")
+                return(col)
+            ## This transformation should be lossless i.e. it should be
+            ## reversible. If it's not then it means that 'col' contains
+            ## out-of-range integer values or non-integer values.
+            col2 <- suppressWarnings(as.integer(col))
+            if (!identical(as.double(col2), col))
+                stop(wmsg("class of 'df$", names(col2class)[[i]], "' is ",
+                          "expected to be \"", expected_class, "\" but ",
+                          "is \"", current_class, "\", so we coerced the ",
+                          "column to \"", expected_class, "\" but this ",
+                          "coercion wasn't lossless (most likely because ",
+                          "the column contains out-of-range integer values ",
+                          "or non-integer values)"))
+            col2
+        })
+    df
+}
+
+### TODO: Maybe move this to R/utils.R?
+.check_colclasses <- function(df, col2class)
+{
+    stopifnot(is.data.frame(df),
+              is.character(col2class), length(col2class) != 0L,
+              !is.null(names(col2class)))
+    current_classes <-vapply(df[names(col2class)],
+                             function(col) class(col)[[1L]],
+                             character(1), USE.NAMES=TRUE)
+    stopifnot(identical(current_classes, col2class))
+}
+
 .fetch_UCSC_txtable <- function(genome, tablename, transcript_ids=NULL)
 {
     if (is.null(transcript_ids)) {
@@ -324,17 +372,22 @@ browseUCSCtrack <- function(genome="hg19",
     ans <- UCSC_dbselect(genome, tablename, columns=columns, where=where,
                          try.blob.as.list=TRUE)
     message("OK")
-    if (!is.list(ans[ , "exonStarts"]))
-        ans[ , "exonStarts"] <- toListOfIntegerVectors(ans[ , "exonStarts"])
-    if (!is.list(ans[ , "exonEnds"]))
-        ans[ , "exonEnds"] <- toListOfIntegerVectors(ans[ , "exonEnds"])
-    current_classes <-vapply(ans[seq_along(.UCSC_TXCOL2CLASS)], class,
-                             character(1), USE.NAMES=TRUE)
-    stopifnot(identical(current_classes, .UCSC_TXCOL2CLASS))
-    if (!identical(lengths(ans[ , "exonStarts"]), ans[ , "exonCount"]))
+    exonStarts <- ans[ , "exonStarts"]
+    if (!is.list(exonStarts)) {
+        exonStarts <- toListOfIntegerVectors(exonStarts)
+        ans[ , "exonStarts"] <- exonStarts
+    }
+    exonEnds <- ans[ , "exonEnds"]
+    if (!is.list(exonEnds)) {
+        exonEnds <- toListOfIntegerVectors(exonEnds)
+        ans[ , "exonEnds"] <- exonEnds
+    }
+    ans <- .fix_integer_columns(ans, .UCSC_TXCOL2CLASS)
+    .check_colclasses(ans, .UCSC_TXCOL2CLASS)
+    if (!identical(lengths(exonStarts), ans[ , "exonCount"]))
         stop(wmsg("UCSC data anomaly in table ", genome, ".", tablename, ": ",
                   "columns exonStarts and exonCount are inconsistent"))
-    if (!identical(lengths(ans[ , "exonEnds"]), ans[ , "exonCount"]))
+    if (!identical(lengths(exonEnds), ans[ , "exonCount"]))
         stop(wmsg("UCSC data anomaly in table ", genome, ".", tablename, ": ",
                   "columns exonEnds and exonCount are inconsistent"))
     ans
