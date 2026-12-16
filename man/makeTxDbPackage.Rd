@@ -3,12 +3,11 @@
 \alias{makeTxDbPackage}
 \alias{makeTxDbPackageFromUCSC}
 \alias{makeFDbPackageFromUCSC}
-\alias{makeTxDbPackageFromBiomart}
 \alias{makePackageName}
 
 \title{
   Making a TxDb package from annotations available at the
-  UCSC Genome Browser, biomaRt or from another source.
+  UCSC Genome Browser or from another source.
 }
 \description{
   A TxDb package is an annotation package containing a
@@ -17,10 +16,6 @@
   The \code{makeTxDbPackageFromUCSC} function allows the user
   to make a \link[GenomicFeatures]{TxDb} package from transcript annotations
   available at the UCSC Genome Browser.
-
-  The \code{makeTxDbPackageFromBiomart} function allows the user
-  to do the same thing as \code{makeTxDbPackageFromUCSC} except that the
-  annotations originate from biomaRt.
 
   Finally, the \code{makeTxDbPackage} function allows the user to make a
   \link[GenomicFeatures]{TxDb} package directly from a
@@ -58,21 +53,6 @@ makeFDbPackageFromUCSC(
     chromEndCol=NULL,
     taxonomyId=NA)
 
-makeTxDbPackageFromBiomart(
-    version,
-    maintainer,
-    author,
-    destDir=".",
-    license="Artistic-2.0",
-    biomart="ENSEMBL_MART_ENSEMBL",
-    dataset="hsapiens_gene_ensembl",
-    transcript_ids=NULL,
-    circ_seqs=NULL,
-    filter=NULL,
-    id_prefix="ensembl_",
-    host="https://www.ensembl.org",
-    taxonomyId=NA)
-
 makeTxDbPackage(txdb,
                 version,
                 maintainer,
@@ -97,17 +77,6 @@ makePackageName(txdb)
     merged into this list.}
   \item{destDir}{A path where the package source should be assembled.}
   \item{license}{What is the license (and it's version)}
-  \item{biomart}{which BioMart database to use.
-    Get the list of all available BioMart databases with the
-    \code{\link[biomaRt]{listMarts}} function from the biomaRt
-    package. See the details section below for a list of BioMart
-    databases with compatible transcript annotations.}
-  \item{dataset}{which dataset from BioMart. For example:
-    \code{"hsapiens_gene_ensembl"}, \code{"mmusculus_gene_ensembl"},
-    \code{"dmelanogaster_gene_ensembl"}, \code{"celegans_gene_ensembl"}, etc
-    in the ensembl database.
-    See the examples section below for how to discover which datasets
-    are available in a given BioMart database.}
   \item{genome}{name of a UCSC genome assembly e.g. \code{"hg19"} or
     \code{"panTro6"}. Get the list of UCSC genomes currently available
     with \code{\link[UCSC.utils]{list_UCSC_genomes}()[ , "genome"]}.}
@@ -126,13 +95,6 @@ makePackageName(txdb)
     Otherwise it will say 'Full dataset: yes'.}
   \item{circ_seqs}{a character vector to list out which chromosomes
     should be marked as circular.}
-  \item{filter}{Additional filters to use in the BioMart query. Must be
-    a named list. An example is \code{filter=as.list(c(source="entrez"))}}
-  \item{host}{The host URL of the BioMart. Defaults to https://www.ensembl.org.}
-  \item{id_prefix}{Specifies the prefix used in BioMart attributes. For
-    example, some BioMarts may have an attribute specified as
-    \code{"ensembl_transcript_id"} whereas others have the same attribute
-    specified as \code{"transcript_id"}. Defaults to \code{"ensembl_"}.}
   \item{columns}{a named character vector to list out the names and
         types of the other columns that the downloaded track should
         have.  Use \code{UCSCFeatureDbTableSchema} to retrieve this
@@ -172,9 +134,6 @@ makePackageName(txdb)
 \details{
   \code{makeTxDbPackageFromUCSC} is a convenience function that calls
     both the \code{\link{makeTxDbFromUCSC}} and the
-    \code{\link{makeTxDbPackage}} functions.  The
-    \code{makeTxDbPackageFromBiomart} follows a similar pattern and
-    calls the \code{\link{makeTxDbFromBiomart}} and
     \code{\link{makeTxDbPackage}} functions.
 }
 
@@ -186,7 +145,7 @@ makePackageName(txdb)
 
 \seealso{
   \code{\link{makeTxDbFromUCSC}},
-  \code{\link{makeTxDbFromBiomart}},
+  \code{\link{makeTxDbFromEnsembl}},
   \code{\link{makeTxDb}},
   \code{\link[UCSC.utils]{list_UCSC_genomes}}
 }
@@ -204,23 +163,6 @@ makeTxDbPackageFromUCSC(version="0.01",
                         author="Some One <so@someplace.com>",
                         genome="sacCer2",
                         tablename="ensGene")
-
-## Makes a transcript package from Human by using biomaRt and limited to a
-## small subset of the transcripts.
-transcript_ids <- c(
-    "ENST00000400839",
-    "ENST00000400840",
-    "ENST00000478783",
-    "ENST00000435657",
-    "ENST00000268655",
-    "ENST00000313243",
-    "ENST00000341724")
-
-makeTxDbPackageFromBiomart(version="0.01",
-                           maintainer="Some One <so@someplace.org>",
-                           author="Some One <so@someplace.com>",
-                           transcript_ids=transcript_ids)
-
 }
 
 }

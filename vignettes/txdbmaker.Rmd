@@ -22,8 +22,8 @@ output:
 
 The `r Biocpkg("txdbmaker")` package provides functions to make `TxDb`
 objects from genomic annotation provided by the UCSC Genome Browser
-(https://genome.ucsc.edu/), Ensembl (https://ensembl.org/),
-BioMart (http://www.biomart.org/), or directly from a GFF or GTF file.
+(https://genome.ucsc.edu/), Ensembl (https://ensembl.org/), or directly
+from a GFF or GTF file.
 
 In this document we will quickly demonstrate the use of these
 functions.
@@ -70,37 +70,15 @@ mm9KG_txdb <- makeTxDbFromUCSC(genome="mm9", tablename="knownGene")
 mm9KG_txdb
 ```
 
-See `?makeTxDbFromUCSC` for more information.
-
-
-# Using `makeTxDbFromBiomart`
-
-Retrieve data from BioMart by specifying the mart and the data set to
-the `makeTxDbFromBiomart` function (not all BioMart
-data sets are currently supported):
-
-```{r makeTxDbFromBiomart, eval=FALSE}
-mmusculusEnsembl <- makeTxDbFromBiomart(dataset="mmusculus_gene_ensembl")
-```
-
-As with the `makeTxDbFromUCSC` function, the
-`makeTxDbFromBiomart` function also has a
-`circ_seqs` argument that will default to using the contents
-of the `DEFAULT_CIRC_SEQS` vector.  And just like those UCSC
-sources, there is also a helper function called
-`getChromInfoFromBiomart` that can show what the different
-chromosomes are called for a given source.
-
-Using the `makeTxDbFromBiomart`
-`makeTxDbFromUCSC` functions can take a while and
-may also require some bandwidth as these methods have to download and
-then assemble a database from their respective sources.  It is not
+Using the `makeTxDbFromUCSC` function can take a while and
+may also require some bandwidth as it has to download and
+then assemble a database from its source.  It is not
 expected that most users will want to do this step every time.
 Instead, we suggest that you save your annotation objects and label
 them with an appropriate time stamp so as to facilitate reproducible
 research.
 
-See `?makeTxDbFromBiomart` for more information.
+See `?makeTxDbFromUCSC` for more information.
 
 
 # Using `makeTxDbFromEnsembl`
@@ -116,8 +94,8 @@ See `?makeTxDbFromEnsembl` for more information.
 
 You can also extract transcript information from either GFF3 or GTF
 files by using the `makeTxDbFromGFF` function.
-Usage is similar to `makeTxDbFromBiomart` and
-`makeTxDbFromUCSC`.
+Usage is similar to `makeTxDbFromUCSC`. Ensembl provides GTF files
+for all its organisms on its FTP server (https://ftp.ebi.ac.uk/pub/ensembl/).
 
 See `?makeTxDbFromGFF` for more information.
 
@@ -145,19 +123,19 @@ mm9KG_txdb <- loadDb("mm9KG_txdb.sqlite")
 ```
 
 
-# Using `makeTxDbPackageFromUCSC` and `makeTxDbPackageFromBiomart`
+# Using `makeTxDbPackageFromUCSC` and `makeTxDbPackage`
 
 It is often much more convenient to just make an annotation package
 out of your annotations.  If you are finding that this is the case,
-then you should consider the convenience functions:
-`makeTxDbPackageFromUCSC` and
-`makeTxDbPackageFromBiomart`.  These functions are similar
-to `makeTxDbFromUCSC` and
-`makeTxDbFromBiomart` except that they will take the
+then you should consider the convenience function
+`makeTxDbPackageFromUCSC`.  This function is similar
+to `makeTxDbFromUCSC` except that it will take the
 extra step of actually wrapping the database up into an annotation
 package for you.  This package can then be installed and used as of
 the standard TxDb packages found on in the Bioconductor
-repository.
+repository.  Use `makeTxDbPackage` to do the same with a `TxDb` object
+obtained by other means (e.g. with `makeTxDbFromGFF` or
+`makeTxDbFromEnsembl`).
 
 
 # Session Information

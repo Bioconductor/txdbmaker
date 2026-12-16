@@ -200,9 +200,8 @@ makeTxDb(transcripts, splicings, genes=NULL,
 
 \seealso{
   \itemize{
-    \item \code{\link{makeTxDbFromUCSC}}, \code{\link{makeTxDbFromBiomart}},
-          and \code{\link{makeTxDbFromEnsembl}}, for making a
-          \link[GenomicFeatures]{TxDb} object from online resources.
+    \item \code{\link{makeTxDbFromUCSC}} and \code{\link{makeTxDbFromEnsembl}},
+          for making a \link[GenomicFeatures]{TxDb} object from online resources.
 
     \item \code{\link{makeTxDbFromGRanges}} and \code{\link{makeTxDbFromGFF}}
           for making a \link[GenomicFeatures]{TxDb} object from a
