@@ -95,9 +95,8 @@ makeTxDbFromGFF(file,
           \pkg{rtracklayer} package (also used by \code{makeTxDbFromGFF}
           internally).
 
-    \item \code{\link{makeTxDbFromUCSC}}, \code{\link{makeTxDbFromBiomart}},
-          and \code{\link{makeTxDbFromEnsembl}}, for making a
-          \link[GenomicFeatures]{TxDb} object from online resources.
+    \item \code{\link{makeTxDbFromUCSC}} and \code{\link{makeTxDbFromEnsembl}},
+          for making a \link[GenomicFeatures]{TxDb} object from online resources.
 
     \item \link[GenomicFeatures]{TxDb} objects implemented in the
           \pkg{GenomicFeatures} package.

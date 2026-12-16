@@ -47,9 +47,8 @@ makeTxDbFromGRanges(gr, drop.stop.codons=FALSE, metadata=NULL, taxonomyId=NA)
 
 \seealso{
   \itemize{
-    \item \code{\link{makeTxDbFromUCSC}}, \code{\link{makeTxDbFromBiomart}},
-          and \code{\link{makeTxDbFromEnsembl}}, for making a
-          \link[GenomicFeatures]{TxDb} object from online resources.
+    \item \code{\link{makeTxDbFromUCSC}} and \code{\link{makeTxDbFromEnsembl}},
+          for making a \link[GenomicFeatures]{TxDb} object from online resources.
 
     \item \code{\link{makeTxDbFromGFF}} for making a
           \link[GenomicFeatures]{TxDb} object from a GFF or GTF file.

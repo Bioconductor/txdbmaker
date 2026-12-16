@@ -26,8 +26,6 @@ importClassesFrom(BiocIO, BiocFile, CompressedFile)
 importFrom(BiocIO, import, FileForFormat)
 
 importFrom(rtracklayer, import.gff)
-importFrom(biomaRt, getBM, listAttributes, listDatasets, listFilters,
-                    listMarts, useDataset, useEnsembl, useEnsemblGenomes)
 
 export(
   ## makeTxDb.R:
@@ -38,9 +36,10 @@ export(
   browseUCSCtrack,
   makeTxDbFromUCSC,
 
-  ## makeTxDbFromBiomart.R:
+  ## makeTxDbFromBiomart.R (defunct):
   getChromInfoFromBiomart,
   makeTxDbFromBiomart,
+  makeTxDbPackageFromBiomart,
 
   ## makeTxDbFromEnsembl.R:
   makeTxDbFromEnsembl,
@@ -61,7 +60,6 @@ export(
   makePackageName,
   makeTxDbPackage,
   makeTxDbPackageFromUCSC,
-  makeTxDbPackageFromBiomart,
   makeFDbPackageFromUCSC
 )
 

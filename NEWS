@@ -1,3 +1,16 @@
+VERSION 1.12.0
+--------------
+
+DEPRECATED AND DEFUNCT
+
+    o makeTxDbFromBiomart(), getChromInfoFromBiomart(), and
+      makeTxDbPackageFromBiomart() are now defunct because Ensembl BioMart
+      is being retired (the legacy site is frozen at Ensembl 116). Use
+      makeTxDbFromGFF() on a GTF file from the Ensembl FTP server
+      (https://ftp.ebi.ac.uk/pub/ensembl/) or makeTxDbFromEnsembl()
+      instead. The biomaRt package is no longer imported.
+
+
 VERSION 1.10.0
 --------------
 
