@@ -8,6 +8,13 @@
   BioMart database
 }
 \description{
+  *****************************************************************
+  WARNING: \code{makeTxDbFromBiomart()} and \code{getChromInfoFromBiomart()}
+  will be deprecated in Bioconductor 3.25 and defunct in Bioconductor
+  3.26. Please start using \code{makeTxDbFromEnsembl()} instead of
+  \code{makeTxDbFromBiomart()}.
+  *****************************************************************
+
   The \code{makeTxDbFromBiomart} function allows the user to make a
   \link[GenomicFeatures]{TxDb} object from transcript annotations
   available on a BioMart database.
@@ -16,6 +23,8 @@
   in favor of \code{\link{makeTxDbFromEnsembl}}.
 }
 \usage{
+## WARNING: makeTxDbFromBiomart() will be deprecated in
+## Bioconductor 3.25 and defunct in Bioconductor 3.26.
 makeTxDbFromBiomart(biomart="ENSEMBL_MART_ENSEMBL",
                     dataset="hsapiens_gene_ensembl",
                     transcript_ids=NULL,
@@ -25,6 +34,8 @@ makeTxDbFromBiomart(biomart="ENSEMBL_MART_ENSEMBL",
                     host="https://www.ensembl.org",
                     taxonomyId=NA)
 
+## WARNING: getChromInfoFromBiomart() will be deprecated in
+## Bioconductor 3.25 and defunct in Bioconductor 3.26.
 getChromInfoFromBiomart(biomart="ENSEMBL_MART_ENSEMBL",
                         dataset="hsapiens_gene_ensembl",
                         id_prefix="ensembl_",
@@ -148,6 +159,12 @@ getChromInfoFromBiomart(biomart="ENSEMBL_MART_ENSEMBL",
 }
 
 \examples{
+## *********************************************************************
+## WARNING: makeTxDbFromBiomart() and getChromInfoFromBiomart() will
+## be deprecated in Bioconductor 3.25 and defunct in Bioconductor 3.26.
+## Please use makeTxDbFromEnsembl() instead of makeTxDbFromBiomart().
+## *********************************************************************
+\dontrun{
 ## ---------------------------------------------------------------------
 ## A. BASIC USAGE
 ## ---------------------------------------------------------------------
@@ -211,15 +228,14 @@ yeast_txdb
 ## requested data takes more than 1 min to download. This unfortunately
 ## happens with the example below so we don't try to run it for now.
 
-\donttest{
-  mart <- useEnsemblGenomes(biomart="metazoa_mart")
-  datasets <- listDatasets(mart)
-  datasets$dataset
-  worm_txdb <- makeTxDbFromBiomart(biomart="metazoa_mart",
-                                   dataset="celegans_eg_gene",
-                                   host="https://metazoa.ensembl.org")
-  worm_txdb
-}
+mart <- useEnsemblGenomes(biomart="metazoa_mart")
+datasets <- listDatasets(mart)
+datasets$dataset
+worm_txdb <- makeTxDbFromBiomart(biomart="metazoa_mart",
+                                 dataset="celegans_eg_gene",
+                                 host="https://metazoa.ensembl.org")
+worm_txdb
+
 ## ----------------------
 ## --- Ensembl Plants ---
 
@@ -227,7 +243,6 @@ yeast_txdb
 ## doesn't seem to support requests that take more than 1 min either.
 ## So we don't try to run the example below for now.
 
-\donttest{
 mart <- useEnsemblGenomes(biomart="plants_mart")
 datasets <- listDatasets(mart)
 datasets[ , 1:2]
@@ -235,7 +250,7 @@ athaliana_txdb <- makeTxDbFromBiomart(biomart="plants_mart",
                                       dataset="athaliana_eg_gene",
                                       host="https://plants.ensembl.org")
 athaliana_txdb
-}
+
 ## ------------------------
 ## --- Ensembl Protists ---
 
@@ -268,7 +283,6 @@ if (interactive()) {
 ## Therefore in addition to setting 'host' to "uswest.ensembl.org", we
 ## might also need to specify the 'biomart' argument.
 
-
 ## ---------------------------------------------------------------------
 ## D. USING FILTERS
 ## ---------------------------------------------------------------------
@@ -297,4 +311,5 @@ if (interactive()) {
 
 chrominfo <- getChromInfoFromBiomart(dataset="celegans_gene_ensembl")
 chrominfo
+}
 }

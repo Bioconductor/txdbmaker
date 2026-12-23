@@ -1,3 +1,10 @@
+### TODO: makeTxDbFromEnsembl() needs unit tests and adapting
+### test_makeTxDbFromBiomart() below could be a good starting point.
+### So move test_makeTxDbFromBiomart() to test_makeTxDbFromEnsembl.R,
+### rename it to test_makeTxDbFromEnsembl(), and adapt it so that it
+### tests makeTxDbFromEnsembl() instead of makeTxDbFromBiomart().
+
+if (FALSE) {
 ### This test sometimes breaks following a new Ensembl release.
 ### Updating it is a little bit of an ad hoc process. First we need to
 ### understand what has changed at Ensembl about the 6 transcripts used
@@ -76,5 +83,6 @@ test_makeTxDbFromBiomart <- function()
                                package="GenomicFeatures")
     target_txdb <- loadDb(target_file)
     checkTrue(GenomicFeatures:::compareTxDbs(target_txdb, current_txdb))
+}
 }
 

@@ -86,18 +86,13 @@ makeTxDbFromEnsembl(organism="Homo sapiens",
   A \link[GenomicFeatures]{TxDb} object.
 }
 
-\note{
-  \code{makeTxDbFromEnsembl} tends to be faster and more reliable than
-  \code{\link{makeTxDbFromBiomart}}.
-}
-
 \author{H. Pagès}
 
 \seealso{
   \itemize{
-    \item \code{\link{makeTxDbFromUCSC}} and \code{\link{makeTxDbFromBiomart}}
-          for making a \link[GenomicFeatures]{TxDb} object from other online
-          resources.
+    \item \code{\link{makeTxDbFromUCSC}} for making a
+          \link[GenomicFeatures]{TxDb} object from UCSC Genome Browser
+          annotations.
 
     \item \code{\link{makeTxDbFromGRanges}} and \code{\link{makeTxDbFromGFF}}
           for making a \link[GenomicFeatures]{TxDb} object from a

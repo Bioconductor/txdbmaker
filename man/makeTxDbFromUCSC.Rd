@@ -109,9 +109,8 @@ browseUCSCtrack(genome="hg19", tablename="knownGene",
 
 \seealso{
   \itemize{
-    \item \code{\link{makeTxDbFromEnsembl}} and
-          \code{\link{makeTxDbFromBiomart}} for making a
-          \link[GenomicFeatures]{TxDb} object from other online resources.
+    \item \code{\link{makeTxDbFromEnsembl}} for making a
+          \link[GenomicFeatures]{TxDb} object from Ensembl annotations.
 
     \item \code{\link{makeTxDbFromGRanges}} and \code{\link{makeTxDbFromGFF}}
           for making a \link[GenomicFeatures]{TxDb} object from a

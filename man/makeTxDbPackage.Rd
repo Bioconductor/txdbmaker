@@ -19,8 +19,10 @@
   available at the UCSC Genome Browser.
 
   The \code{makeTxDbPackageFromBiomart} function allows the user
-  to do the same thing as \code{makeTxDbPackageFromUCSC} except that the
-  annotations originate from biomaRt.
+  to do the same thing as \code{makeTxDbPackageFromUCSC} except
+  that the annotations originate from \pkg{biomaRt}.
+  WARNING: \code{makeTxDbPackageFromBiomart()} will be deprecated
+  in Bioconductor 3.25 and defunct in Bioconductor 3.26.
 
   Finally, the \code{makeTxDbPackage} function allows the user to make a
   \link[GenomicFeatures]{TxDb} package directly from a
@@ -58,6 +60,8 @@ makeFDbPackageFromUCSC(
     chromEndCol=NULL,
     taxonomyId=NA)
 
+## WARNING: makeTxDbPackageFromBiomart() will be deprecated in
+## Bioconductor 3.25 and defunct in Bioconductor 3.26.
 makeTxDbPackageFromBiomart(
     version,
     maintainer,
@@ -204,7 +208,11 @@ makeTxDbPackageFromUCSC(version="0.01",
                         author="Some One <so@someplace.com>",
                         genome="sacCer2",
                         tablename="ensGene")
+}
 
+## WARNING: makeTxDbPackageFromBiomart() will be deprecated
+## in Bioconductor 3.25 and defunct in Bioconductor 3.26.
+\dontrun{
 ## Makes a transcript package from Human by using biomaRt and limited to a
 ## small subset of the transcripts.
 transcript_ids <- c(
@@ -220,7 +228,5 @@ makeTxDbPackageFromBiomart(version="0.01",
                            maintainer="Some One <so@someplace.org>",
                            author="Some One <so@someplace.com>",
                            transcript_ids=transcript_ids)
-
 }
-
 }
