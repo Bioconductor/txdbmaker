@@ -286,6 +286,8 @@ getChromInfoFromBiomart <- function(biomart="ENSEMBL_MART_ENSEMBL",
                                     id_prefix="ensembl_",
                                     host="https://www.ensembl.org")
 {
+    msg <- "getChromInfoFromBiomart() is deprecated"
+    .Deprecated(msg=msg)
     mart <- .useMart2(biomart=biomart, dataset=dataset, host=host)
     id_prefix <- .normarg_id_prefix(id_prefix)
     recognized_attribs <- recognizedBiomartAttribs(id_prefix)
@@ -777,6 +779,9 @@ makeTxDbFromBiomart <- function(biomart="ENSEMBL_MART_ENSEMBL",
                                 host="https://www.ensembl.org",
                                 taxonomyId=NA)
 {
+    msg <- c("makeTxDbFromBiomart() is deprecated ",
+             "in favor of makeTxDbFromEnsembl()")
+    .Deprecated(msg=msg)
     mart <- .useMart2(biomart=biomart, dataset=dataset, host=host)
     id_prefix <- .normarg_id_prefix(id_prefix)
     filter <- .add_tx_id_filter(filter, transcript_ids, id_prefix)

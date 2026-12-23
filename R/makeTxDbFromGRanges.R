@@ -1537,6 +1537,8 @@ makeTxDbFromGRanges <- function(gr, drop.stop.codons=FALSE, metadata=NULL,
     list(transcripts=transcripts, splicings=splicings)
 }
 
+### TODO: Adapt this to use makeTxDbFromEnsembl() instead of
+### makeTxDbFromBiomart().
 test_makeTxDbFromGRanges_on_Ensembl_organism_gtf <- function(organism)
 {
     cat("Download GTF file ... ")

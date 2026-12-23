@@ -306,6 +306,9 @@ makeTxDbPackageFromBiomart <- function(
   id_prefix="ensembl_",
   host="https://www.ensembl.org",
   taxonomyId=NA){
+    msg <- "makeTxDbPackageFromBiomart() is deprecated"
+    .Deprecated(msg=msg)
+
     ## checks
     if(missing(version) || !isSingleString(version)){
         stop("'version' must be supplied as a single element",
