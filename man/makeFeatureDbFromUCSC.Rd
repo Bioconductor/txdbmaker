@@ -45,7 +45,7 @@ makeFeatureDbFromUCSC(
   \item{genome}{genome abbreviation used by UCSC and listed in
     \code{\link[UCSC.utils]{list_UCSC_genomes}()[ , "genome"]}.
         For example: \code{"hg18"}.}
-  \item{track}{Deprecated.}
+  \item{track}{Defunct.}
   \item{tablename}{name of the UCSC table containing the annotations to
         retrieve. Use
         \code{\link[UCSC.utils]{list_UCSC_tracks}} from the \pkg{UCSC.utils}
@@ -55,7 +55,7 @@ makeFeatureDbFromUCSC(
         types of the other columns that the downloaded track should
         have.  Use \code{UCSCFeatureDbTableSchema} to retrieve this
         information for a particular table.}
-  \item{url,goldenPath.url}{Deprecated.}
+  \item{url,goldenPath.url}{Defunct.}
   \item{chromCol}{If the schema comes back and the 'chrom' column has been 
         labeled something other than 'chrom', use this argument to indicate 
         what that column has been labeled as so we can properly designate it.

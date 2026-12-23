@@ -125,19 +125,17 @@
 ## Discovery for supported tracks and associated primary tables.
 supportedUCSCFeatureDbTracks <- function(genome)
 {
-  msg <- c("supportedUCSCFeatureDbTracks() is deprecated. Please use ",
+  msg <- c("supportedUCSCFeatureDbTracks() is defunct. Please use ",
            "list_UCSC_tracks() from the UCSC.utils package instead.")
-  .Deprecated(msg=wmsg(msg))
-  list_UCSC_tracks(genome)
+  .Defunct(msg=wmsg(msg))
 }
 
 ## Discover table names available in Tracks
 supportedUCSCFeatureDbTables <- function(genome, track)
 {
-  msg <- c("supportedUCSCFeatureDbTables() is deprecated. Please use ",
+  msg <- c("supportedUCSCFeatureDbTables() is defunct. Please use ",
            "list_UCSC_tracks() from the UCSC.utils package instead.")
-  .Deprecated(msg=wmsg(msg))
-  list_UCSC_tracks(genome)
+  .Defunct(msg=wmsg(msg))
 }
 
 ## Return the schema information (field names and types) for a given
@@ -147,7 +145,7 @@ UCSCFeatureDbTableSchema <- function(genome,
                                      tablename)
 {
   if (!missing(track))
-      .Deprecated(msg="the 'track' argument in deprecated")
+      .Defunct(msg="the 'track' argument is defunct")
   df <- UCSC_dbselect(genome, tablename, MoreSQL="LIMIT 0")
   col2Rtype <- vapply(df, function(col) class(col)[[1L]], character(1))
   col2Rtype[col2Rtype == "blob"] <- "character"
@@ -180,13 +178,13 @@ makeFeatureDbFromUCSC <- function(genome,
     if (!isSingleString(genome))
         stop("'genome' must be a single string")
     if (!missing(track))
-        .Deprecated(msg="the 'track' argument in deprecated")
+        .Defunct(msg="the 'track' argument is defunct")
     if (!isSingleString(tablename))
         stop("'tablename' must be a single string")
     if (!missing(url))
-        .Deprecated(msg="the 'url' argument in deprecated")
+        .Defunct(msg="the 'url' argument is defunct")
     if (!missing(goldenPath.url))
-        .Deprecated(msg="the 'goldenPath.url' argument in deprecated")
+        .Defunct(msg="the 'goldenPath.url' argument is defunct")
 
     ## Check the column names
     if (anyDuplicated(names(columns)))
